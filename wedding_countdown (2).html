@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>החתונה של יהודה חיים ואפרת</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for elegant Hebrew typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            /* Background image with colorful wedding floral arrangement */
+            background-image: linear-gradient(rgba(30, 20, 15, 0.45), rgba(30, 20, 15, 0.55)), url('https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        .elegant-title {
+            font-family: 'Tinos', serif;
+        }
+        .card-shadow {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+        
+        /* Floating balloons container */
+        #balloon-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Balloon styles and 3D shine effect */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            pointer-events: none;
+            opacity: 0.85;
+            animation: floatUp 15s linear infinite;
+        }
+        /* Balloon shine highlight */
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            width: 12px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: rotate(-30deg);
+        }
+        /* Balloon knot */
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 8px solid currentColor;
+            opacity: 0.9;
+        }
+        /* Balloon string */
+        .balloon-string {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            width: 1.5px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.4);
+            transform-origin: top center;
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+
+        /* Floating up animation with side-sway */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(50px) rotate(8deg);
+                opacity: 0;
+            }
+        }
+
+        /* String swaying animation */
+        @keyframes sway {
+            0% {
+                transform: translateX(-50%) rotate(-5deg);
+            }
+            100% {
+                transform: translateX(-50%) rotate(5deg);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center p-4 md:p-8 text-[#4a3f35] relative">
+
+    <!-- Container for the dynamic floating balloons -->
+    <div id="balloon-container"></div>
+
+    <!-- Top decorative element -->
+    <div class="w-full max-w-2xl text-center mt-8 z-10">
+        <span class="text-xs uppercase tracking-widest text-[#f3e3cd] font-semibold drop-shadow-md">הזמנה לספירה לאחור</span>
+        <div class="h-[1px] w-24 bg-[#e5c093] mx-auto mt-2"></div>
+    </div>
+
+    <!-- Main Content Card (Increased transparency and minimized blur) -->
+    <main class="w-full max-w-2xl bg-white/25 backdrop-blur-[4px] rounded-2xl p-8 md:p-12 text-center card-shadow border border-white/20 my-8 z-10 relative">
+        
+        <!-- Couple Names -->
+        <h1 class="elegant-title text-4xl md:text-6xl font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] mb-2">
+            יהודה חיים <span class="text-[#e5c093]">&amp;</span> אפרת
+        </h1>
+        
+        <p class="text-lg md:text-xl text-[#f3e3cd] drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] font-semibold mb-8">
+            מתרגש מחכה ומצפה, החתן שלך.
+        </p>
+
+        <!-- Wedding Date Info (Highly transparent) -->
+        <div class="bg-white/20 backdrop-blur-[2px] rounded-xl p-4 mb-10 border border-white/20 inline-block px-8 shadow-sm">
+            <p class="text-lg font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+                יום שלישי, י"ז בסיוון ה'תשפ"ו
+            </p>
+            <p class="text-sm text-[#f3e3cd] font-semibold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] mt-1">
+                2 ביוני 2026 | שעה 19:00
+            </p>
+        </div>
+
+        <!-- Countdown Timer Grid (Ultra-transparent cards) -->
+        <div id="countdown" class="grid grid-cols-4 gap-2 md:gap-4 max-w-md mx-auto">
+            <!-- Days -->
+            <div class="bg-white/20 backdrop-blur-[2px] rounded-lg p-3 md:p-4 border border-white/20 shadow-md">
+                <span id="days" class="elegant-title text-3xl md:text-5xl font-bold text-[#e5c093] drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">00</span>
+                <span class="block text-xs md:text-sm text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] mt-1 font-semibold">ימים</span>
+            </div>
+            <!-- Hours -->
+            <div class="bg-white/20 backdrop-blur-[2px] rounded-lg p-3 md:p-4 border border-white/20 shadow-md">
+                <span id="hours" class="elegant-title text-3xl md:text-5xl font-bold text-[#e5c093] drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">00</span>
+                <span class="block text-xs md:text-sm text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] mt-1 font-semibold">שעות</span>
+            </div>
+            <!-- Minutes -->
+            <div class="bg-white/20 backdrop-blur-[2px] rounded-lg p-3 md:p-4 border border-white/20 shadow-md">
+                <span id="minutes" class="elegant-title text-3xl md:text-5xl font-bold text-[#e5c093] drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">00</span>
+                <span class="block text-xs md:text-sm text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] mt-1 font-semibold">דקות</span>
+            </div>
+            <!-- Seconds -->
+            <div class="bg-white/20 backdrop-blur-[2px] rounded-lg p-3 md:p-4 border border-white/20 shadow-md">
+                <span id="seconds" class="elegant-title text-3xl md:text-5xl font-bold text-[#e5c093] drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">00</span>
+                <span class="block text-xs md:text-sm text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] mt-1 font-semibold">שניות</span>
+            </div>
+        </div>
+
+        <!-- Ended Message (Hidden by default) -->
+        <div id="marriage-started" class="hidden text-center py-6">
+            <h2 class="elegant-title text-3xl font-bold text-[#e5c093] drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] animate-bounce">
+                קול ששון וקול שמחה!
+            </h2>
+            <p class="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] font-semibold mt-2">החתונה החלה, שיהיה במזל טוב ובבניין עדי עד!</p>
+        </div>
+
+    </main>
+
+    <!-- Footer decoration -->
+    <footer class="w-full max-w-2xl text-center mb-8 z-10">
+        <div class="h-[1px] w-12 bg-[#e5c093] mx-auto mb-2"></div>
+        <p class="text-lg md:text-2xl text-[#f3e3cd] drop-shadow-md font-semibold tracking-wide">עוד ישמע בערי יהודה ובחוצות ירושלים, קול ששון וקול שמחה קול חתן וקול כלה</p>
+    </footer>
+
+    <script>
+        // Target date: June 2, 2026, at 19:00:00 (Corresponds to 17 Sivan 5786)
+        const targetDate = new Date("June 2, 2026 19:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference <= 0) {
+                // Time has passed, show celebration message
+                document.getElementById("countdown").classList.add("hidden");
+                document.getElementById("marriage-started").classList.remove("hidden");
+                clearInterval(intervalId);
+                return;
+            }
+
+            // Calculations for days, hours, minutes and seconds
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // Display results with leading zeros if needed
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Run immediately on load and then set interval
+        updateCountdown();
+        const intervalId = setInterval(updateCountdown, 1000);
+
+        // Festive colors for balloons (soft pastel gold, pinks, peach, lavender, cream)
+        const balloonColors = [
+            'rgba(230, 190, 138, 0.85)', // Gold
+            'rgba(244, 175, 175, 0.85)', // Soft Rose
+            'rgba(255, 218, 185, 0.85)', // Peach
+            'rgba(216, 191, 216, 0.85)', // Lavender
+            'rgba(245, 235, 224, 0.85)'  // Warm Cream
+        ];
+
+        function createBalloon() {
+            const container = document.getElementById('balloon-container');
+            if (!container) return;
+
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            // Randomize styling properties
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            const sizeWidth = Math.floor(Math.random() * 25) + 45; // 45px to 70px width
+            const sizeHeight = sizeWidth * 1.25;                  // proportioned height
+            const leftPos = Math.random() * 100;                  // left position in vw
+            const delay = Math.random() * 10;                    // delay before starting
+            const duration = Math.random() * 8 + 12;             // float speed between 12s and 20s
+
+            // Apply styles to balloon
+            balloon.style.backgroundColor = color;
+            balloon.style.color = color; // Used for the pseudo-element knot color matching
+            balloon.style.width = `${sizeWidth}px`;
+            balloon.style.height = `${sizeHeight}px`;
+            balloon.style.left = `${leftPos}vw`;
+            balloon.style.animationDelay = `${delay}s`;
+            balloon.style.animationDuration = `${duration}s`;
+
+            // Create string
+            const string = document.createElement('div');
+            string.className = 'balloon-string';
+            balloon.appendChild(string);
+
+            container.appendChild(balloon);
+
+            // Remove balloon from DOM after animation completes to avoid memory leaks
+            setTimeout(() => {
+                balloon.remove();
+            }, (delay + duration) * 1000);
+        }
+
+        // Generate initial batch of balloons
+        for (let i = 0; i < 15; i++) {
+            createBalloon();
+        }
+
+        // Keep spawning new balloons continuously
+        setInterval(createBalloon, 1500);
+    </script>
+</body>
+</html>
